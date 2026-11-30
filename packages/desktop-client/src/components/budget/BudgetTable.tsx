@@ -17,8 +17,10 @@ import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useLocalPref } from '#hooks/useLocalPref';
 
 import { BudgetCategories } from './BudgetCategories';
+import { BudgetPageIntro } from './BudgetPageIntro';
 import { BudgetSummaries } from './BudgetSummaries';
 import { BudgetTotals } from './BudgetTotals';
+import { getCategoryColumnWidth } from './layout';
 import { MonthsProvider } from './MonthsContext';
 import type { MonthBounds } from './MonthsContext';
 import {
@@ -273,7 +275,9 @@ export function BudgetTable(props: BudgetTableProps) {
           paddingRight: 5 + getScrollbarWidth(),
         }}
       >
-        <View style={{ width: 200 + 100 * categoryExpandedState }} />
+        <BudgetPageIntro
+          width={getCategoryColumnWidth(categoryExpandedState)}
+        />
         <MonthsProvider
           startMonth={prewarmStartMonth}
           numMonths={numMonths}

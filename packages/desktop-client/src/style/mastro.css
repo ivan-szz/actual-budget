@@ -1,0 +1,8 @@
+/* Typeface for the Mastro theme. The @font-face rules come from
+   @fontsource-variable/ibm-plex-sans in fonts.scss; index.html reads
+   --font-family before falling back to Inter. */
+:root {
+  --font-family:
+    'IBM Plex Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+}

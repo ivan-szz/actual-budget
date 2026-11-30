@@ -14,6 +14,7 @@ import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useBudgetMonthCount } from './BudgetMonthCountContext';
 import { BudgetPageHeader } from './BudgetPageHeader';
 import { BudgetTable } from './BudgetTable';
+import { getCategoryColumnWidth } from './layout';
 import { clampMonth } from './MonthsContext';
 
 function getNumPossibleMonths(width: number, categoryWidth: number) {
@@ -56,12 +57,10 @@ const DynamicBudgetTable = ({
   const isGoalTemplatesEnabled = useFeatureFlag('goalTemplatesEnabled');
   const categoryExpandedState = categoryExpandedStatePref ?? 0;
 
-  const numPossible = getNumPossibleMonths(
-    width,
-    200 + 100 * categoryExpandedState,
-  );
+  const categoryWidth = getCategoryColumnWidth(categoryExpandedState);
+  const numPossible = getNumPossibleMonths(width, categoryWidth);
   const numMonths = Math.min(numPossible, maxMonths);
-  const maxWidth = 200 + 100 * categoryExpandedState + 500 * numMonths;
+  const maxWidth = categoryWidth + 500 * numMonths;
 
   // Every displayed column must stay inside the bounds, so the first
   // column can go no later than `numMonths - 1` months before the end.

@@ -187,7 +187,7 @@ async function loadGlobalPrefs(): Promise<GlobalPrefs> {
   return {
     floatingSidebar: floatingSidebar === 'true',
     categoryExpandedState: stringToInteger(categoryExpandedState || '') || 0,
-    maxMonths: stringToInteger(maxMonths || '') || 1,
+    maxMonths: stringToInteger(maxMonths || '') || 3,
     documentDir: documentDir || getDefaultDocumentDir(),
     keyId: encryptKey && JSON.parse(encryptKey).id,
     language,
@@ -195,7 +195,8 @@ async function loadGlobalPrefs(): Promise<GlobalPrefs> {
       theme === 'light' ||
       theme === 'dark' ||
       theme === 'auto' ||
-      theme === 'midnight'
+      theme === 'midnight' ||
+      theme === 'mastro'
         ? theme
         : 'auto',
     preferredDarkTheme:

@@ -29,7 +29,6 @@ import { Input } from '@actual-app/components/input';
 import { Menu } from '@actual-app/components/menu';
 import type { MenuItem } from '@actual-app/components/menu';
 import { Popover } from '@actual-app/components/popover';
-import { styles } from '@actual-app/components/styles';
 import type { CSSProperties } from '@actual-app/components/styles';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
@@ -58,7 +57,11 @@ import {
   mergeConditionalPrivacyFilterProps,
 } from './PrivacyFilter';
 
-export const ROW_HEIGHT = 32;
+export const ROW_HEIGHT = 36;
+
+// Table text sits one step above the 13px UI label size for readability.
+const tableTextStyle = { fontSize: 14 };
+const CELL_PADDING_X = 8;
 
 function fireBlur(onBlur, e) {
   if (document.hasFocus()) {
@@ -91,7 +94,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         borderTopWidth: 1,
         borderBottomWidth: 1,
         borderColor: theme.tableBorder,
-        ...styles.smallText,
+        ...tableTextStyle,
         ...style,
       }}
       data-testid={name}
@@ -102,7 +105,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       <View
         style={{
           flex: 1,
-          padding: '0 5px',
+          padding: `0 ${CELL_PADDING_X}px`,
           justifyContent: 'center',
           ...contentStyle,
         }}
@@ -219,9 +222,9 @@ export function Cell({
             style={{
               flexDirection: 'row',
               flex: 1,
-              padding: '0 5px',
+              padding: `0 ${CELL_PADDING_X}px`,
               alignItems: 'center',
-              ...styles.smallText,
+              ...tableTextStyle,
               ...valueStyle,
             }}
             // Can't use click because we only want to expose the cell if
@@ -310,8 +313,10 @@ export const Row = forwardRef<HTMLDivElement, RowProps>(function Row(
   );
 });
 
+// Padding + margin + the input's 1px border line the text up with the
+// unexposed cell content, so editing doesn't shift it.
 const inputCellStyle = {
-  padding: '5px 3px',
+  padding: `5px ${CELL_PADDING_X - 2}px`,
   margin: '0 1px',
 };
 

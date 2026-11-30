@@ -6,6 +6,7 @@ import { View } from '@actual-app/components/view';
 
 import { useGlobalPref } from '#hooks/useGlobalPref';
 
+import { getCategoryColumnWidth } from './layout';
 import { RenderMonths } from './RenderMonths';
 
 import { useBudgetComponents } from '.';
@@ -22,7 +23,7 @@ export function IncomeHeader({ onShowNewGroup }: IncomeHeaderProps) {
     <View style={{ flexDirection: 'row', flex: 1 }}>
       <View
         style={{
-          width: 200 + 100 * categoryExpandedState,
+          width: getCategoryColumnWidth(categoryExpandedState),
           alignItems: 'flex-start',
           justifyContent: 'flex-start',
         }}

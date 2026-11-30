@@ -6,6 +6,7 @@ import { View } from '@actual-app/components/view';
 
 import { useGlobalPref } from '#hooks/useGlobalPref';
 
+import { getCategoryColumnWidth } from './layout';
 import { MonthPicker } from './MonthPicker';
 import { getScrollbarWidth } from './util';
 
@@ -26,7 +27,9 @@ export const BudgetPageHeader = memo<BudgetPageHeaderProps>(
       <View
         style={{
           marginLeft:
-            200 + 100 * categoryExpandedState + 5 - offsetMultipleMonths,
+            getCategoryColumnWidth(categoryExpandedState) +
+            5 -
+            offsetMultipleMonths,
           flexShrink: 0,
         }}
       >

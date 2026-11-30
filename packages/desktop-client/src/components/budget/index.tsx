@@ -50,7 +50,7 @@ export function Budget() {
   const { data: bounds } = useQuery(budgetBoundsQueries.bounds());
   const [budgetType = 'envelope'] = useSyncedPref('budgetType');
   const [maxMonthsPref] = useGlobalPref('maxMonths');
-  const maxMonths = maxMonthsPref || 1;
+  const maxMonths = maxMonthsPref || 3;
   const [initialized, setInitialized] = useState(false);
   const { data: { grouped: categoryGroups } = { grouped: [] } } =
     useCategories();

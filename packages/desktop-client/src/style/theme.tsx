@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import {
   darkThemeCss,
   lightThemeCss,
+  mastroThemeCss,
   midnightThemeCss,
   paletteCss,
 } from '@actual-app/components/themes';
@@ -19,11 +20,13 @@ import {
   usesRedesignSidebarPalette,
   validateThemeCssSafely,
 } from './customThemes';
+import mastroCss from './mastro.css?inline';
 
 const themes = {
   light: { name: 'Light', colors: lightThemeCss },
   dark: { name: 'Dark', colors: darkThemeCss },
   midnight: { name: 'Midnight', colors: midnightThemeCss },
+  mastro: { name: 'Mastro', colors: mastroThemeCss },
   auto: { name: 'System default' },
 } as const;
 
@@ -92,6 +95,9 @@ function useMigrateLegacyOverride() {
 }
 
 function getBaseThemeColors(baseTheme: string | undefined) {
+  if (baseTheme === 'mastro') {
+    return themes.mastro.colors;
+  }
   // Theme prefs are untrusted strings; unknown values resolve to undefined.
   return baseTheme !== undefined && isBaseTheme(baseTheme)
     ? themes[baseTheme].colors
@@ -134,6 +140,7 @@ export function ThemeStyle() {
       <>
         <style>{paletteCss}</style>
         <style>{themeColors}</style>
+        {themeColors === themes.mastro.colors && <style>{mastroCss}</style>}
         {sidebarRedesignCss != null && <style>{sidebarRedesignCss}</style>}
       </>
     );

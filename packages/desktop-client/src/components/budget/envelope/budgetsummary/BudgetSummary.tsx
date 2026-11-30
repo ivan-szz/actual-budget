@@ -8,7 +8,6 @@ import {
   SvgArrowButtonUp1,
 } from '@actual-app/components/icons/v2';
 import { Popover } from '@actual-app/components/popover';
-import { styles } from '@actual-app/components/styles';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
@@ -70,8 +69,9 @@ export const BudgetSummary = memo(({ month }: BudgetSummaryProps) => {
           month === currentMonth
             ? theme.budgetCurrentMonth
             : theme.budgetOtherMonth,
-        boxShadow: styles.cardShadow,
-        borderRadius: 6,
+        border: '1px solid ' + theme.tableBorder,
+        borderRadius: 10,
+        containerType: 'inline-size',
         marginLeft: 0,
         marginRight: 0,
         marginTop: 5,
@@ -126,11 +126,13 @@ export const BudgetSummary = memo(({ month }: BudgetSummaryProps) => {
               {
                 textAlign: 'center',
                 marginTop: 3,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: 500,
+                letterSpacing: '-0.01em',
+                textTransform: 'capitalize',
                 textDecorationSkip: 'ink',
               },
-              currentMonth === month && { fontWeight: 'bold' },
+              currentMonth === month && { fontWeight: 600 },
             ])}
           >
             {monthUtils.format(month, 'MMMM', locale)}
@@ -266,26 +268,38 @@ export const BudgetSummary = memo(({ month }: BudgetSummaryProps) => {
             />
           </View>
         ) : (
-          <>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+              marginTop: 14,
+              padding: '14px 20px 16px',
+              borderTop: '1px solid ' + theme.tableBorder,
+              // Stack the totals above the amount when several months share
+              // the width
+              '@container (max-width: 440px)': {
+                flexDirection: 'column',
+                gap: 12,
+              },
+            }}
+          >
             <TotalsList
               prevMonthName={prevMonthName}
               style={{
-                padding: '5px 0',
-                marginTop: 17,
-                backgroundColor: theme.budgetHeaderCurrentMonth,
-                borderTopWidth: 1,
-                borderBottomWidth: 1,
-                borderColor: theme.tableBorder,
+                justifyContent: 'flex-start',
+                fontSize: 14,
+                whiteSpace: 'nowrap',
               }}
             />
-            <View style={{ margin: '23px 0' }}>
-              <ToBudget
-                prevMonthName={prevMonthName}
-                month={month}
-                onBudgetAction={onBudgetAction}
-              />
-            </View>
-          </>
+            <ToBudget
+              prevMonthName={prevMonthName}
+              month={month}
+              onBudgetAction={onBudgetAction}
+              style={{ alignItems: 'flex-end' }}
+            />
+          </View>
         )}
       </SheetNameProvider>
     </View>

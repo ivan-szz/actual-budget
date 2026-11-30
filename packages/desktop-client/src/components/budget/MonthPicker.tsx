@@ -8,7 +8,6 @@ import {
   SvgCheveronRight,
 } from '@actual-app/components/icons/v1';
 import { SvgCalendar } from '@actual-app/components/icons/v2';
-import { styles } from '@actual-app/components/styles';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 import * as monthUtils from '@actual-app/core/shared/months';
@@ -169,7 +168,7 @@ export const MonthPicker = ({
                   textDecoration: 'line-through',
                   color: theme.pageTextSubdued,
                 }),
-                ...styles.smallText,
+                fontSize: 14,
                 ...(selected && {
                   backgroundColor: theme.buttonPrimaryBackground,
                   color: theme.buttonPrimaryText,
@@ -204,13 +203,13 @@ export const MonthPicker = ({
                   }),
                 ...((idx === firstSelectedIndex ||
                   (idx === hoverId && !selected)) && {
-                  borderTopLeftRadius: 2,
-                  borderBottomLeftRadius: 2,
+                  borderTopLeftRadius: 6,
+                  borderBottomLeftRadius: 6,
                 }),
                 ...((idx === lastSelectedIndex ||
                   (idx === lastHoverId && !selected)) && {
-                  borderTopRightRadius: 2,
-                  borderBottomRightRadius: 2,
+                  borderTopRightRadius: 6,
+                  borderBottomRightRadius: 6,
                 }),
                 ...(current && { fontWeight: 'bold' }),
               }}

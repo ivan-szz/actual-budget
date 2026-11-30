@@ -6,7 +6,7 @@ This guide provides comprehensive information for AI agents (like Cursor) workin
 
 **Actual Budget** is a local-first personal finance tool written in TypeScript/JavaScript. It's 100% free and open-source with synchronization capabilities across devices.
 
-- **Repository**: https://github.com/actualbudget/actual
+- **Repository**: https://github.com/ivan-szz/actual-budget
 - **Community Docs**: Documentation is part of the monorepo at `packages/docs/`. Published at https://actualbudget.org/docs
 - **License**: MIT
 - **Primary Language**: TypeScript (with React)

@@ -140,6 +140,12 @@ export function BalanceWithCarryover({
       overflow: 'hidden',
       textOverflow: 'ellipsis',
       textAlign: 'right',
+      // Overspent envelopes get a tinted pill so they stand out when scanning
+      ...(balanceValue < 0 && {
+        backgroundColor: 'color-mix(in srgb, currentColor 12%, transparent)',
+        padding: '2px 8px',
+        borderRadius: 999,
+      }),
       ...(!isDisabled && {
         cursor: 'pointer',
         ':hover': { textDecoration: 'underline' },
